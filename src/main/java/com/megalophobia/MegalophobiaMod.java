@@ -1,6 +1,8 @@
 package com.megalophobia;
 
 import com.megalophobia.entity.ModEntities;
+import com.megalophobia.item.ModItems;
+
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -12,14 +14,13 @@ public class MegalophobiaMod {
 
     public MegalophobiaMod() {
 
-        IEventBus modEventBus =
+        IEventBus bus =
                 FMLJavaModLoadingContext.get().getModEventBus();
 
-        ModEntities.ENTITY_TYPES.register(modEventBus);
+        ModEntities.ENTITY_TYPES.register(bus);
+        ModItems.ITEMS.register(bus);
 
-        System.out.println("================================");
-        System.out.println(" MEGALOPHOBIA: THE UNKNOWN");
-        System.out.println(" GIANT OF THE HORIZON");
-        System.out.println("================================");
+        System.out.println("MEGALOPHOBIA: THE UNKNOWN");
+        System.out.println("THE GIANT IS WATCHING YOU.");
     }
 }
