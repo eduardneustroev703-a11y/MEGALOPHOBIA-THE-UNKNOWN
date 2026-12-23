@@ -1,6 +1,7 @@
 package com.megalophobia;
 
 import com.megalophobia.entity.ModEntities;
+import com.megalophobia.block.ModBlocks;
 import com.megalophobia.item.ModItems;
 
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -18,6 +19,7 @@ public class MegalophobiaMod {
 
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModEntities.ENTITY_TYPES.register(bus);
+        ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
 
         System.out.println("MEGALOPHOBIA: THE UNKNOWN");
