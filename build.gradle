@@ -59,3 +59,32 @@ tasks.named('processResources', ProcessResources).configure {
         expand replaceProperties
     }
 }
+
+// The PNG is stored as base64 in the repository so it can be committed
+// through the browser-friendly GitHub text API. Gradle decodes it before
+// processing resources, so the finished mod JAR contains a normal PNG.
+def generatedTextureDir = layout.buildDirectory.dir('generated/giantTextureResources')
+
+tasks.register('decodeGiantTexture') {
+    def encodedTexture = file('.github/assets/giant_of_horizon.png.base64')
+    def outputTexture = generatedTextureDir.map {
+        it.file('assets/megalophobia/textures/entity/giant_of_horizon.png')
+    }
+
+    inputs.file(encodedTexture)
+    outputs.file(outputTexture)
+
+    doLast {
+        def target = outputTexture.get().asFile
+        target.parentFile.mkdirs()
+        target.bytes = java.util.Base64.decoder.decode(
+                encodedTexture.getText('UTF-8').replaceAll('\\s', '')
+        )
+    }
+}
+
+sourceSets.main.resources.srcDir(generatedTextureDir)
+
+tasks.named('processResources').configure {
+    dependsOn(tasks.named('decodeGiantTexture'))
+}
