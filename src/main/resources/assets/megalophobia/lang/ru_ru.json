@@ -4,5 +4,13 @@
   "entity.megalophobia.leviathan": "Левиафан",
   "item.megalophobia.leviathan_spawn_egg": "Яйцо призыва: Левиафан",
   "entity.megalophobia.statue": "Статуя",
-  "item.megalophobia.statue_spawn_egg": "Яйцо призыва: Статуя"
+  "item.megalophobia.statue_spawn_egg": "Яйцо призыва: Статуя",
+  "item.megalophobia.abyssal_shard": "Осколок бездны",
+  "item.megalophobia.giant_bone": "Кость колосса",
+  "item.megalophobia.leviathan_scale": "Чешуя Левиафана",
+  "item.megalophobia.statue_fragment": "Обломок статуи",
+  "item.megalophobia.void_essence": "Эссенция пустоты",
+  "item.megalophobia.hunters_journal": "Дневник охотника",
+  "item.megalophobia.warding_charm": "Защитный талисман",
+  "item.megalophobia.ancient_relic": "Древняя реликвия"
 }
