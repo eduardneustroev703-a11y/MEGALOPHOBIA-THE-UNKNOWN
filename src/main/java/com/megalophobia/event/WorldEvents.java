@@ -33,6 +33,7 @@ public final class WorldEvents {
         if (data.getBoolean(STARTER_KIT_TAG)) return;
 
         give(player, new ItemStack(ModItems.FLASHLIGHT.get()));
+        give(player, new ItemStack(ModItems.WATCHTOWER_BLUEPRINT.get()));
         give(player, new ItemStack(ModItems.HUNTERS_JOURNAL.get()));
         give(player, new ItemStack(ModItems.WARDING_CHARM.get()));
         give(player, new ItemStack(ModItems.FLASHLIGHT_BATTERY.get(), 4));
