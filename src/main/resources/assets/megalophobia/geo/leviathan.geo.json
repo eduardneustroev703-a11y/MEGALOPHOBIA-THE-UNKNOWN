@@ -1,0 +1,91 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.leviathan",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 24,
+        "visible_bounds_height": 12,
+        "visible_bounds_offset": [0, 4, 0]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 0, 0]
+        },
+        {
+          "name": "body",
+          "parent": "root",
+          "pivot": [0, 8, 0],
+          "cubes": [
+            {
+              "origin": [-112, -8, -40],
+              "size": [224, 64, 80],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "pivot": [112, 28, 0],
+          "cubes": [
+            {
+              "origin": [104, 0, -32],
+              "size": [72, 48, 64],
+              "uv": [0, 72]
+            },
+            {
+              "origin": [158, -8, -20],
+              "size": [32, 8, 40],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "tail",
+          "parent": "body",
+          "pivot": [-112, 20, 0],
+          "cubes": [
+            {
+              "origin": [-208, 0, -20],
+              "size": [104, 24, 40],
+              "uv": [0, 0]
+            },
+            {
+              "origin": [-240, -8, -48],
+              "size": [48, 40, 96],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "left_fin",
+          "parent": "body",
+          "pivot": [0, 8, 40],
+          "cubes": [
+            {
+              "origin": [-48, 0, 32],
+              "size": [96, 8, 64],
+              "uv": [0, 0]
+            }
+          ]
+        },
+        {
+          "name": "right_fin",
+          "parent": "body",
+          "pivot": [0, 8, -40],
+          "cubes": [
+            {
+              "origin": [-48, 0, -96],
+              "size": [96, 8, 64],
+              "uv": [0, 0]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
