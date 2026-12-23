@@ -4,6 +4,8 @@ import com.megalophobia.MegalophobiaMod;
 import com.megalophobia.item.FlashlightItem;
 import com.megalophobia.entity.ModEntities;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.BlockItem;
+import com.megalophobia.block.ModBlocks;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -12,6 +14,11 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, MegalophobiaMod.MOD_ID);
+
+    public static final RegistryObject<Item> WATCHTOWER_BLUEPRINT = ITEMS.register("watchtower_blueprint",
+            () -> new WatchtowerBlueprintItem(new Item.Properties()));
+    public static final RegistryObject<Item> SURVEILLANCE_COMPUTER = ITEMS.register("surveillance_computer",
+            () -> new BlockItem(ModBlocks.SURVEILLANCE_COMPUTER.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> FLASHLIGHT = ITEMS.register("flashlight",
             () -> new FlashlightItem(new Item.Properties()));
