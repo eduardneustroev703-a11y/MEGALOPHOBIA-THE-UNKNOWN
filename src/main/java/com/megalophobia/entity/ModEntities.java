@@ -27,5 +27,13 @@ public final class ModEntities {
                             .updateInterval(3)
                             .build("leviathan"));
 
+    public static final RegistryObject<EntityType<StatueEntity>> STATUE =
+            ENTITY_TYPES.register("statue",
+                    () -> EntityType.Builder.of(StatueEntity::new, MobCategory.MONSTER)
+                            .sized(1.2F, 2.8F)
+                            .clientTrackingRange(16)
+                            .updateInterval(2)
+                            .build("statue"));
+
     private ModEntities() {}
 }
