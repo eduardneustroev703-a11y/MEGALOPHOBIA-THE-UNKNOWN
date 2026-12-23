@@ -12,6 +12,18 @@ public final class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, MegalophobiaMod.MOD_ID);
 
+    // Monster drops and crafting materials
+    public static final RegistryObject<Item> ABYSSAL_SHARD = register("abyssal_shard",  stack(64));
+    public static final RegistryObject<Item> GIANT_BONE = register("giant_bone", stack(64));
+    public static final RegistryObject<Item> LEVIATHAN_SCALE = register("leviathan_scale", stack(64));
+    public static final RegistryObject<Item> STATUE_FRAGMENT = register("statue_fragment", stack(64));
+    public static final RegistryObject<Item> VOID_ESSENCE = register("void_essence", stack(16));
+
+    // Exploration and survival artifacts
+    public static final RegistryObject<Item> HUNTERS_JOURNAL = register("hunters_journal", stack(1));
+    public static final RegistryObject<Item> WARDING_CHARM = register("warding_charm", stack(1));
+    public static final RegistryObject<Item> ANCIENT_RELIC = register("ancient_relic", stack(1));
+
     public static final RegistryObject<Item> GIANT_SPAWN_EGG =
             ITEMS.register("giant_of_horizon_spawn_egg",
                     () -> new SpawnEggItem(ModEntities.GIANT_OF_HORIZON.get(),
@@ -26,6 +38,14 @@ public final class ModItems {
             ITEMS.register("statue_spawn_egg",
                     () -> new SpawnEggItem(ModEntities.STATUE.get(),
                             0x77736A, 0x292B2B, new Item.Properties()));
+
+    private static Item.Properties stack(int size) {
+        return new Item.Properties().stacksTo(size);
+    }
+
+    private static RegistryObject<Item> register(String name, Item.Properties properties) {
+        return ITEMS.register(name, () -> new Item(properties));
+    }
 
     private ModItems() {}
 }
