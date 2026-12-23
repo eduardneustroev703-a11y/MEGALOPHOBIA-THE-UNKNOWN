@@ -18,5 +18,6 @@
   "block.megalophobia.giant_footprint": "След колосса",
   "item.megalophobia.watchtower_blueprint": "Чертёж смотровой башни",
   "item.megalophobia.surveillance_computer": "Компьютер наблюдения",
-  "block.megalophobia.surveillance_computer": "Компьютер наблюдения"
+  "block.megalophobia.surveillance_computer": "Компьютер наблюдения",
+  "itemGroup.megalophobia.main": "Мегалофобия: Неизвестное"
 }
