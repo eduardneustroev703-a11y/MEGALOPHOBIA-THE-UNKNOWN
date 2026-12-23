@@ -36,7 +36,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          jar_file="build/libs/MegalophobiaTheUnknown-1.0.1.jar"
+          jar_file="build/libs/MegalophobiaTheUnknown-1.0.2.jar"
           test -f "$jar_file"
           jar tf "$jar_file" | grep -Fxq 'META-INF/mods.toml'
           jar tf "$jar_file" | grep -Fxq 'com/megalophobia/MegalophobiaMod.class'
@@ -49,7 +49,7 @@ jobs:
       - name: Save mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: Megalophobia-1.0.1
-          path: build/libs/MegalophobiaTheUnknown-1.0.1.jar
+          name: Megalophobia-1.0.2
+          path: build/libs/MegalophobiaTheUnknown-1.0.2.jar
           if-no-files-found: error
           retention-days: 30

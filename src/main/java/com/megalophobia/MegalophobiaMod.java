@@ -1,7 +1,6 @@
 package com.megalophobia;
 
 import com.megalophobia.entity.ModEntities;
-import com.megalophobia.ModCreativeTabs;
 import com.megalophobia.block.ModBlocks;
 import com.megalophobia.item.ModItems;
 
@@ -20,9 +19,9 @@ public class MegalophobiaMod {
 
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModEntities.ENTITY_TYPES.register(bus);
-        ModCreativeTabs.TABS.register(bus);
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
+        ModCreativeTabs.TABS.register(bus);
 
         System.out.println("MEGALOPHOBIA: THE UNKNOWN");
         System.out.println("THE GIANT IS WATCHING YOU.");
