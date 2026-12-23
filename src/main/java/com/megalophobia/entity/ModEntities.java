@@ -1,0 +1,26 @@
+package com.megalophobia.entity;
+
+import com.megalophobia.MegalophobiaMod;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public class ModEntities {
+
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
+            DeferredRegister.create(
+                    ForgeRegistries.ENTITY_TYPES,
+                    MegalophobiaMod.MOD_ID
+            );
+
+    public static final RegistryObject<EntityType<GiantEntity>> GIANT_OF_HORIZON =
+            ENTITY_TYPES.register("giant_of_horizon",
+                    () -> EntityType.Builder
+                            .of(GiantEntity::new, MobCategory.MONSTER)
+                            .sized(1.4F, 8.0F)
+                            .clientTrackingRange(10)
+                            .build("giant_of_horizon")
+            );
+}
