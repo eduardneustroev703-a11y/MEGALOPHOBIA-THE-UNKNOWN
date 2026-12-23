@@ -15,18 +15,14 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 minecraft {
     mappings channel: 'official', version: '1.20.1'
-
     runs {
         configureEach {
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'info'
             mods {
-                megalophobia {
-                    source sourceSets.main
-                }
+                megalophobia { source sourceSets.main }
             }
         }
-
         client {}
         server {}
     }
@@ -34,16 +30,12 @@ minecraft {
 
 repositories {
     mavenCentral()
-    maven {
-        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
-    }
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
-    implementation fg.deobf(
-        'software.bernie.geckolib:geckolib-forge-1.20.1:4.4.9'
-    )
+    implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.4.9')
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -52,15 +44,12 @@ tasks.named('processResources', ProcessResources).configure {
         mod_name: 'Megalophobia: The Unknown',
         mod_version: project.version
     ]
-
     inputs.properties replaceProperties
-
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
         expand replaceProperties
     }
 }
 
-// Generate a small original procedural pixel texture for the giant.
 def generatedTextureDir = layout.buildDirectory.dir('generated/giantTextureResources')
 
 tasks.register('generateGiantTexture') {
@@ -68,33 +57,43 @@ tasks.register('generateGiantTexture') {
         it.file('assets/megalophobia/textures/entity/giant_of_horizon.png')
     }
     outputs.file(outputTexture)
-
     doLast {
         def target = outputTexture.get().asFile
         target.parentFile.mkdirs()
-
-        def image = new java.awt.image.BufferedImage(
-                64, 64, java.awt.image.BufferedImage.TYPE_INT_ARGB
-        )
+        def image = new java.awt.image.BufferedImage(64, 64, java.awt.image.BufferedImage.TYPE_INT_ARGB)
         def random = new java.util.Random(7031L)
-        def colors = [
-                0xFF171B1D, 0xFF202527, 0xFF292F30,
-                0xFF343A3A, 0xFF414644, 0xFF55574F
-        ] as int[]
-
+        def colors = [0xFF171B1D, 0xFF202527, 0xFF292F30, 0xFF343A3A, 0xFF414644, 0xFF55574F] as int[]
         for (int y = 0; y < 64; y++) {
             for (int x = 0; x < 64; x++) {
                 int color = colors[random.nextInt(colors.length)]
-                if (y < 18 && ((x > 18 && x < 23) || (x > 39 && x < 44)) && y > 9) {
-                    color = 0xFFB7C7BF
-                }
-                if (y == 21 && x > 23 && x < 41) {
-                    color = 0xFF090B0C
-                }
+                if (y < 18 && ((x > 18 && x < 23) || (x > 39 && x < 44)) && y > 9) color = 0xFFB7C7BF
+                if (y == 21 && x > 23 && x < 41) color = 0xFF090B0C
                 image.setRGB(x, y, color)
             }
         }
+        javax.imageio.ImageIO.write(image, 'png', target)
+    }
+}
 
+tasks.register('generateLeviathanTexture') {
+    def outputTexture = generatedTextureDir.map {
+        it.file('assets/megalophobia/textures/entity/leviathan.png')
+    }
+    outputs.file(outputTexture)
+    doLast {
+        def target = outputTexture.get().asFile
+        target.parentFile.mkdirs()
+        def image = new java.awt.image.BufferedImage(128, 128, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        def random = new java.util.Random(1201201L)
+        def colors = [0xFF071D28, 0xFF0B2B38, 0xFF103A45, 0xFF174B52, 0xFF23605F, 0xFF39756B] as int[]
+        for (int y = 0; y < 128; y++) {
+            for (int x = 0; x < 128; x++) {
+                int color = colors[random.nextInt(colors.length)]
+                if (y > 88 && random.nextInt(5) == 0) color = 0xFFB3A58A
+                if ((x > 45 && x < 55 || x > 72 && x < 82) && y > 25 && y < 38) color = 0xFFDAA84D
+                image.setRGB(x, y, color)
+            }
+        }
         javax.imageio.ImageIO.write(image, 'png', target)
     }
 }
@@ -103,4 +102,5 @@ sourceSets.main.resources.srcDir(generatedTextureDir)
 
 tasks.named('processResources').configure {
     dependsOn(tasks.named('generateGiantTexture'))
+    dependsOn(tasks.named('generateLeviathanTexture'))
 }
