@@ -1,0 +1,54 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.leviathan.idle": {
+      "loop": true,
+      "animation_length": 3.0,
+      "bones": {
+        "body": {
+          "position": {
+            "0.0": [0, 0, 0],
+            "1.5": [0, 1, 0],
+            "3.0": [0, 0, 0]
+          }
+        },
+        "tail": {
+          "rotation": {
+            "0.0": [0, 0, -4],
+            "1.5": [0, 0, 4],
+            "3.0": [0, 0, -4]
+          }
+        }
+      }
+    },
+    "animation.leviathan.swim": {
+      "loop": true,
+      "animation_length": 1.6,
+      "bones": {
+        "tail": {
+          "rotation": {
+            "0.0": [0, 0, -22],
+            "0.4": [0, 0, 0],
+            "0.8": [0, 0, 22],
+            "1.2": [0, 0, 0],
+            "1.6": [0, 0, -22]
+          }
+        },
+        "left_fin": {
+          "rotation": {
+            "0.0": [0, 0, -12],
+            "0.8": [0, 0, 12],
+            "1.6": [0, 0, -12]
+          }
+        },
+        "right_fin": {
+          "rotation": {
+            "0.0": [0, 0, 12],
+            "0.8": [0, 0, -12],
+            "1.6": [0, 0, 12]
+          }
+        }
+      }
+    }
+  }
+}
