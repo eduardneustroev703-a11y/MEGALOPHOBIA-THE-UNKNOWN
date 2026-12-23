@@ -18,6 +18,17 @@ public final class ModCreativeTabEvents {
             event.accept(ModItems.LEVIATHAN_SPAWN_EGG);
             event.accept(ModItems.STATUE_SPAWN_EGG);
         }
+
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.ABYSSAL_SHARD);
+            event.accept(ModItems.GIANT_BONE);
+            event.accept(ModItems.LEVIATHAN_SCALE);
+            event.accept(ModItems.STATUE_FRAGMENT);
+            event.accept(ModItems.VOID_ESSENCE);
+            event.accept(ModItems.HUNTERS_JOURNAL);
+            event.accept(ModItems.WARDING_CHARM);
+            event.accept(ModItems.ANCIENT_RELIC);
+        }
     }
 
     private ModCreativeTabEvents() {}
