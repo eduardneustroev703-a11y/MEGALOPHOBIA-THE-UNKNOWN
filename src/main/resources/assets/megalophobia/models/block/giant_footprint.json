@@ -1,6 +1,7 @@
 {
   "textures": {
-    "all": "megalophobia:item/giant_footprint"
+    "all": "megalophobia:item/giant_footprint",
+    "particle": "megalophobia:item/giant_footprint"
   },
   "ambientocclusion": false,
   "elements": [
