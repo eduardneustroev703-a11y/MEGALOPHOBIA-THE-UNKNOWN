@@ -15,5 +15,8 @@
   "item.megalophobia.ancient_relic": "Древняя реликвия",
   "item.megalophobia.flashlight": "Походный фонарь",
   "item.megalophobia.flashlight_battery": "Батарейка для фонаря",
-  "block.megalophobia.giant_footprint": "След колосса"
+  "block.megalophobia.giant_footprint": "След колосса",
+  "item.megalophobia.watchtower_blueprint": "Чертёж смотровой башни",
+  "item.megalophobia.surveillance_computer": "Компьютер наблюдения",
+  "block.megalophobia.surveillance_computer": "Компьютер наблюдения"
 }
