@@ -2,6 +2,7 @@ package com.megalophobia.block;
 
 import com.megalophobia.MegalophobiaMod;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.registries.DeferredRegister;
@@ -14,7 +15,7 @@ public final class ModBlocks {
 
     public static final RegistryObject<Block> GIANT_FOOTPRINT = BLOCKS.register(
             "giant_footprint",
-            () -> new Block(Block.Properties.of()
+            () -> new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_BROWN)
                     .strength(0.1F)
                     .noCollission()
