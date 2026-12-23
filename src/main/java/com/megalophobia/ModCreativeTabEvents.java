@@ -20,6 +20,8 @@ public final class ModCreativeTabEvents {
         }
 
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.FLASHLIGHT);
+            event.accept(ModItems.FLASHLIGHT_BATTERY);
             event.accept(ModItems.ABYSSAL_SHARD);
             event.accept(ModItems.GIANT_BONE);
             event.accept(ModItems.LEVIATHAN_SCALE);
