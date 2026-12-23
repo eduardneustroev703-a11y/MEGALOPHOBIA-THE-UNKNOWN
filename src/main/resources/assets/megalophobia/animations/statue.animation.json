@@ -5,7 +5,13 @@
       "loop": true,
       "animation_length": 2.0,
       "bones": {
-        "head": {"rotation": [{"timestamp":0.0,"value":[0,0,0]},{"timestamp":1.0,"value":[0,1,0]},{"timestamp":2.0,"value":[0,0,0]}]}
+        "head": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "1.0": [0, 1, 0],
+            "2.0": [0, 0, 0]
+          }
+        }
       }
     }
   }
