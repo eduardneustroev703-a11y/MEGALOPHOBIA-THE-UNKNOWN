@@ -20,6 +20,8 @@ public final class ModCreativeTabEvents {
         }
 
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.WATCHTOWER_BLUEPRINT);
+            event.accept(ModItems.SURVEILLANCE_COMPUTER);
             event.accept(ModItems.FLASHLIGHT);
             event.accept(ModItems.FLASHLIGHT_BATTERY);
             event.accept(ModItems.ABYSSAL_SHARD);
