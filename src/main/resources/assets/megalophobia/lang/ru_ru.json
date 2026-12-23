@@ -12,5 +12,8 @@
   "item.megalophobia.void_essence": "Эссенция пустоты",
   "item.megalophobia.hunters_journal": "Дневник охотника",
   "item.megalophobia.warding_charm": "Защитный талисман",
-  "item.megalophobia.ancient_relic": "Древняя реликвия"
+  "item.megalophobia.ancient_relic": "Древняя реликвия",
+  "item.megalophobia.flashlight": "Походный фонарь",
+  "item.megalophobia.flashlight_battery": "Батарейка для фонаря",
+  "block.megalophobia.giant_footprint": "След колосса"
 }
