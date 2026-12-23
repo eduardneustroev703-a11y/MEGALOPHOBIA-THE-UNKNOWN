@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AVA",
+    "GSG",
+    "AVA"
+  ],
+  "key": {
+    "A": {
+      "item": "megalophobia:abyssal_shard"
+    },
+    "V": {
+      "item": "megalophobia:void_essence"
+    },
+    "G": {
+      "item": "megalophobia:giant_bone"
+    },
+    "S": {
+      "item": "megalophobia:statue_fragment"
+    }
+  },
+  "result": {
+    "item": "megalophobia:ancient_relic"
+  }
+}
