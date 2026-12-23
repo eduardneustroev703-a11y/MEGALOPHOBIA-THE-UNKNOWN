@@ -2,5 +2,7 @@
   "entity.megalophobia.giant_of_horizon": "Giant of the Horizon",
   "item.megalophobia.giant_of_horizon_spawn_egg": "Giant of the Horizon Spawn Egg",
   "entity.megalophobia.leviathan": "Leviathan",
-  "item.megalophobia.leviathan_spawn_egg": "Leviathan Spawn Egg"
+  "item.megalophobia.leviathan_spawn_egg": "Leviathan Spawn Egg",
+  "entity.megalophobia.statue": "The Statue",
+  "item.megalophobia.statue_spawn_egg": "The Statue Spawn Egg"
 }
