@@ -3,6 +3,11 @@ package com.megalophobia.event;
 import com.megalophobia.MegalophobiaMod;
 import com.megalophobia.item.FlashlightItem;
 import com.megalophobia.item.ModItems;
+import com.megalophobia.entity.GiantEntity;
+import com.megalophobia.entity.LeviathanEntity;
+import com.megalophobia.entity.StatueEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
@@ -32,6 +37,27 @@ public final class WorldEvents {
         give(player, new ItemStack(ModItems.WARDING_CHARM.get()));
         give(player, new ItemStack(ModItems.FLASHLIGHT_BATTERY.get(), 4));
         data.putBoolean(STARTER_KIT_TAG, true);
+    }
+
+    @SubscribeEvent
+    public static void onMonsterDrops(LivingDropsEvent event) {
+        if (event.getEntity().level().isClientSide) return;
+        if (event.getEntity() instanceof GiantEntity) {
+            drop(event, ModItems.GIANT_BONE.get(), 2 + event.getEntity().getRandom().nextInt(3));
+            drop(event, ModItems.VOID_ESSENCE.get(), 1);
+        } else if (event.getEntity() instanceof LeviathanEntity) {
+            drop(event, ModItems.LEVIATHAN_SCALE.get(), 2 + event.getEntity().getRandom().nextInt(3));
+            drop(event, ModItems.ABYSSAL_SHARD.get(), 1 + event.getEntity().getRandom().nextInt(2));
+        } else if (event.getEntity() instanceof StatueEntity) {
+            drop(event, ModItems.STATUE_FRAGMENT.get(), 1 + event.getEntity().getRandom().nextInt(3));
+            drop(event, ModItems.VOID_ESSENCE.get(), 1);
+        }
+    }
+
+    private static void drop(LivingDropsEvent event, net.minecraft.world.item.Item item, int count) {
+        event.getDrops().add(new ItemEntity(event.getEntity().level(),
+                event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
+                new ItemStack(item, count)));
     }
 
     @SubscribeEvent
