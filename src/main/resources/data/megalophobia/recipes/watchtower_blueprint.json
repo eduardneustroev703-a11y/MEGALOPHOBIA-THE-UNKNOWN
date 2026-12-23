@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PLP",
+    "GCG",
+    "PLP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:spruce_planks"
+    },
+    "L": {
+      "item": "minecraft:ladder"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "C": {
+      "item": "megalophobia:ancient_relic"
+    }
+  },
+  "result": {
+    "item": "megalophobia:watchtower_blueprint"
+  }
+}
