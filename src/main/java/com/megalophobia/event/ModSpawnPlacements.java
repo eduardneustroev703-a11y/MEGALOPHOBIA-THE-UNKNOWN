@@ -18,7 +18,7 @@ public final class ModSpawnPlacements {
                 SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Mob::checkMobSpawnRules,
-                RegisterSpawnPlacementsEvent.Operation.REPLACE
+                SpawnPlacementRegisterEvent.Operation.REPLACE
         );
     }
 
