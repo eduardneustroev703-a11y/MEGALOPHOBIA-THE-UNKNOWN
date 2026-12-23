@@ -127,3 +127,88 @@ tasks.named('processResources').configure {
     dependsOn(tasks.named('generateLeviathanTexture'))
     dependsOn(tasks.named('generateStatueTexture'))
 }
+
+
+// Original pixel-art textures for every custom inventory item and the giant's footprints.
+tasks.register('generateCustomItemTextures') {
+    def outputDir = generatedTextureDir.map { it.dir('assets/megalophobia/textures/item') }
+    outputs.dir(outputDir)
+    doLast {
+        def dir = outputDir.get().asFile
+        dir.mkdirs()
+        def names = ['abyssal_shard', 'giant_bone', 'leviathan_scale', 'statue_fragment',
+                     'void_essence', 'hunters_journal', 'warding_charm', 'ancient_relic',
+                     'flashlight', 'flashlight_battery']
+        names.each { name ->
+            def image = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def g = image.createGraphics()
+            g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
+            def poly = { int color, int[] x, int[] y ->
+                g.setColor(new java.awt.Color(color, true))
+                g.fillPolygon(x, y, x.length)
+            }
+            def rect = { int color, int x, int y, int w, int h ->
+                g.setColor(new java.awt.Color(color, true))
+                g.fillRect(x, y, w, h)
+            }
+            switch (name) {
+                case 'abyssal_shard':
+                    poly(0xFF142B39, [15,25,22,18,8,4] as int[], [1,10,24,30,26,12] as int[])
+                    poly(0xFF4D9AA3, [15,19,17,11] as int[], [3,12,25,14] as int[])
+                    rect(0xFFB9E6D9, 14, 5, 3, 5); break
+                case 'giant_bone':
+                    rect(0xFF8A7961, 5, 12, 22, 8)
+                    rect(0xFFD8C7A2, 3, 8, 8, 16); rect(0xFFD8C7A2, 21, 8, 8, 16)
+                    rect(0xFF665744, 7, 14, 18, 3); break
+                case 'leviathan_scale':
+                    poly(0xFF123D4B, [16,28,25,16,4,7] as int[], [2,12,22,30,22,12] as int[])
+                    poly(0xFF4C9D91, [16,23,18,9] as int[], [5,13,24,13] as int[])
+                    rect(0xFFC5D9A5, 15, 8, 2, 8); break
+                case 'statue_fragment':
+                    poly(0xFF303638, [5,10,25,29,22,8,2] as int[], [6,1,4,17,29,26,17] as int[])
+                    poly(0xFF85877D, [10,4,22,18] as int[], [5,5,14,17])
+                    rect(0xFF171D20, 7, 21, 13, 3); break
+                case 'void_essence':
+                    g.setColor(new java.awt.Color(0xFF241744, true)); g.fillOval(3,3,26,26)
+                    g.setColor(new java.awt.Color(0xFF754AC2, true)); g.fillOval(8,6,16,20)
+                    g.setColor(new java.awt.Color(0xFFC3A8FF, true)); g.fillOval(12,9,7,9)
+                    rect(0xFFFFFFFF, 14, 5, 3, 3); break
+                case 'hunters_journal':
+                    rect(0xFF30221C, 5, 2, 23, 28); rect(0xFF9A7045, 7, 3, 19, 26)
+                    rect(0xFF3D2920, 7, 3, 3, 26); rect(0xFFD9C18B, 13, 9, 12, 2)
+                    rect(0xFFD9C18B, 13, 14, 10, 1); rect(0xFFD9C18B, 13, 19, 11, 1); break
+                case 'warding_charm':
+                    g.setColor(new java.awt.Color(0xFFB88A42, true)); g.drawOval(5,4,22,24)
+                    rect(0xFFB88A42, 14, 2, 4, 28); rect(0xFFB88A42, 7, 12, 18, 4)
+                    poly(0xFF58B8A0, [16,22,16,10] as int[], [5,14,25,14] as int[])
+                    rect(0xFFE7D39A, 14, 13, 4, 5); break
+                case 'ancient_relic':
+                    poly(0xFF47372A, [16,27,23,20,12,5] as int[], [1,8,24,31,26,9] as int[])
+                    poly(0xFFD1A85C, [16,22,18,11] as int[], [4,12,25,14] as int[])
+                    rect(0xFFFFE6A0, 14, 8, 4, 3); break
+                case 'flashlight':
+                    rect(0xFF20272C, 11, 8, 10, 21); rect(0xFF69757B, 8, 4, 16, 8)
+                    rect(0xFFB9D7D5, 11, 5, 10, 4); rect(0xFF0D1318, 13, 15, 6, 9)
+                    rect(0xFFCE8A38, 12, 22, 8, 2); break
+                case 'flashlight_battery':
+                    rect(0xFF242B30, 8, 5, 16, 24); rect(0xFFB3B9B7, 12, 2, 8, 4)
+                    rect(0xFF65B89A, 10, 10, 12, 8); rect(0xFFFFFFFF, 14, 11, 4, 6)
+                    rect(0xFFCE8A38, 11, 23, 10, 2); break
+            }
+            g.dispose()
+            javax.imageio.ImageIO.write(image, 'png', new File(dir, name + '.png'))
+        }
+        def printImage = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        def pg = printImage.createGraphics()
+        pg.setColor(new java.awt.Color(0xFF292725, true))
+        pg.fillOval(5, 2, 22, 28)
+        pg.fillOval(1, 0, 10, 10); pg.fillOval(11, 0, 10, 10); pg.fillOval(21, 0, 10, 10)
+        pg.setColor(new java.awt.Color(0xFF514A40, true))
+        pg.fillOval(8, 5, 16, 21)
+        pg.dispose()
+        javax.imageio.ImageIO.write(printImage, 'png', new File(dir, 'giant_footprint.png'))
+    }
+}
+tasks.named('processResources').configure {
+    dependsOn(tasks.named('generateCustomItemTextures'))
+}
