@@ -138,7 +138,7 @@ tasks.register('generateCustomItemTextures') {
         dir.mkdirs()
         def names = ['abyssal_shard', 'giant_bone', 'leviathan_scale', 'statue_fragment',
                      'void_essence', 'hunters_journal', 'warding_charm', 'ancient_relic',
-                     'flashlight', 'flashlight_battery', 'giant_spawn_egg', 'leviathan_spawn_egg', 'statue_spawn_egg']
+                     'flashlight', 'flashlight_battery', 'giant_spawn_egg', 'leviathan_spawn_egg', 'statue_spawn_egg', 'watchtower_blueprint', 'surveillance_computer']
         names.each { name ->
             def image = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
             def g = image.createGraphics()
@@ -205,6 +205,14 @@ tasks.register('generateCustomItemTextures') {
                     g.setColor(new java.awt.Color(0xFF77736A, true)); g.fillOval(4, 1, 24, 30)
                     rect(0xFF292B2B, 8, 8, 16, 5); rect(0xFF101313, 11, 15, 3, 3)
                     rect(0xFF101313, 18, 15, 3, 3); break
+                case 'watchtower_blueprint':
+                    rect(0xFF292B2B, 5, 3, 22, 26); rect(0xFFB99A65, 8, 6, 16, 20)
+                    rect(0xFF594735, 10, 9, 12, 3); rect(0xFF594735, 10, 15, 12, 2)
+                    rect(0xFF594735, 10, 20, 12, 2); rect(0xFFDFD0A8, 14, 7, 4, 3); break
+                case 'surveillance_computer':
+                    rect(0xFF252A2D, 4, 4, 24, 18); rect(0xFF4A747A, 7, 7, 18, 12)
+                    rect(0xFFB5D9D0, 10, 9, 3, 2); rect(0xFFB5D9D0, 17, 13, 5, 2)
+                    rect(0xFF60666A, 14, 22, 4, 4); rect(0xFF303538, 9, 26, 14, 3); break
             }
             g.dispose()
             javax.imageio.ImageIO.write(image, 'png', new File(dir, name + '.png'))
