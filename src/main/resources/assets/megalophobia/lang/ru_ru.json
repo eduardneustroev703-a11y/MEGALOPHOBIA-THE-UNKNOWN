@@ -2,5 +2,7 @@
   "entity.megalophobia.giant_of_horizon": "Гигант горизонта",
   "item.megalophobia.giant_of_horizon_spawn_egg": "Яйцо призыва: Гигант горизонта",
   "entity.megalophobia.leviathan": "Левиафан",
-  "item.megalophobia.leviathan_spawn_egg": "Яйцо призыва: Левиафан"
+  "item.megalophobia.leviathan_spawn_egg": "Яйцо призыва: Левиафан",
+  "entity.megalophobia.statue": "Статуя",
+  "item.megalophobia.statue_spawn_egg": "Яйцо призыва: Статуя"
 }
