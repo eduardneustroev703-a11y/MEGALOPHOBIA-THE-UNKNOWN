@@ -2,7 +2,7 @@
   "textures": {
     "particle": "megalophobia:item/surveillance_computer",
     "screen": "megalophobia:item/surveillance_computer",
-    "case": "minecraft:block/deepslate_tiles"
+    "case": "megalophobia:item/surveillance_computer"
   },
   "elements": [
     {
