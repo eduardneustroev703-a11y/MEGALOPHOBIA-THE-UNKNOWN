@@ -6,6 +6,7 @@ import com.megalophobia.item.ModItems;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import software.bernie.geckolib.GeckoLib;
 
 @Mod(MegalophobiaMod.MOD_ID)
 public class MegalophobiaMod {
@@ -13,10 +14,9 @@ public class MegalophobiaMod {
     public static final String MOD_ID = "megalophobia";
 
     public MegalophobiaMod() {
+        GeckoLib.initialize();
 
-        IEventBus bus =
-                FMLJavaModLoadingContext.get().getModEventBus();
-
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ModEntities.ENTITY_TYPES.register(bus);
         ModItems.ITEMS.register(bus);
 
