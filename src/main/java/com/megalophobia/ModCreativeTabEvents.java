@@ -13,13 +13,13 @@ import net.minecraftforge.fml.common.Mod;
 public final class ModCreativeTabEvents {
     @SubscribeEvent
     public static void addItems(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
+        if (event.getTabKey().equals(CreativeModeTabs.SPAWN_EGGS)) {
             event.accept(ModItems.GIANT_SPAWN_EGG);
             event.accept(ModItems.LEVIATHAN_SPAWN_EGG);
             event.accept(ModItems.STATUE_SPAWN_EGG);
         }
 
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+        if (event.getTabKey().equals(CreativeModeTabs.INGREDIENTS)) {
             event.accept(ModItems.WATCHTOWER_BLUEPRINT);
             event.accept(ModItems.SURVEILLANCE_COMPUTER);
             event.accept(ModItems.FLASHLIGHT);
