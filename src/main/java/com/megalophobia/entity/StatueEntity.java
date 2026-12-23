@@ -27,7 +27,7 @@ public class StatueEntity extends PathfinderMob implements GeoEntity {
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 500.0D)
-                .add(Attributes.MOVEMENT_SPEED, 0.0D)
+                .add(Attributes.MOVEMENT_SPEED, 0.32D)
                 .add(Attributes.FOLLOW_RANGE, 96.0D)
                 .add(Attributes.ATTACK_DAMAGE, 24.0D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0D);
