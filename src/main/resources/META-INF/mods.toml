@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="megalophobia"
+version="${mod_version}"
+displayName="Megalophobia: The Unknown"
+authors="Megalophobia Team"
+description='''
+A terrifying Minecraft horror experience.
+Discover enormous mysterious creatures.
+Something is watching you from the horizon.
+'''
+
+[[dependencies.megalophobia]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.megalophobia]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.megalophobia]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.4.9,)"
+ordering="NONE"
+side="BOTH"
