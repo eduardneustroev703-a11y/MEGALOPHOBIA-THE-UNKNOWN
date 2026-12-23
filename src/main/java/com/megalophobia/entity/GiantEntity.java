@@ -1,5 +1,7 @@
 package com.megalophobia.entity;
 
+import com.megalophobia.block.ModBlocks;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
