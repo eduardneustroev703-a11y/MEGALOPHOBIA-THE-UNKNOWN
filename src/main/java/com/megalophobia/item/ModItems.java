@@ -22,5 +22,10 @@ public final class ModItems {
                     () -> new SpawnEggItem(ModEntities.LEVIATHAN.get(),
                             0x071D28, 0xD5A64A, new Item.Properties()));
 
+    public static final RegistryObject<Item> STATUE_SPAWN_EGG =
+            ITEMS.register("statue_spawn_egg",
+                    () -> new SpawnEggItem(ModEntities.STATUE.get(),
+                            0x77736A, 0x292B2B, new Item.Properties()));
+
     private ModItems() {}
 }
