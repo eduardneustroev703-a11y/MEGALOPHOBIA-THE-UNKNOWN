@@ -1,8 +1,7 @@
 package com.megalophobia.block;
 
 import com.megalophobia.MegalophobiaMod;
-import com.megalophobia.client.SurveillanceScreen;
-import net.minecraft.client.Minecraft;
+import com.megalophobia.client.ClientScreenOpener;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -24,8 +23,7 @@ public class SurveillanceComputerBlock extends Block {
     public InteractionResult use(BlockState state, Level level, BlockPos pos,
                                  Player player, InteractionHand hand, BlockHitResult hit) {
         if (level.isClientSide) {
-            DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-                    () -> () -> Minecraft.getInstance().setScreen(new SurveillanceScreen()));
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ClientScreenOpener::openSurveillanceScreen);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
