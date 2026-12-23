@@ -32,6 +32,23 @@ jobs:
       - name: Build mod
         run: gradle --no-daemon clean build
 
+      - name: Smoke test Forge dedicated server
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p run
+          printf 'eula=true\n' > run/eula.txt
+          set +e
+          timeout 180s gradle --no-daemon runServer > server-smoke.log 2>&1
+          server_exit=$?
+          set -e
+          cat server-smoke.log
+          if ! grep -q 'Done (' server-smoke.log; then
+            echo "Forge server did not finish starting; see server-smoke.log above."
+            exit 1
+          fi
+          echo "Forge server reached the ready state (timeout exit: $server_exit)."
+
       - name: Verify mod JAR contents
         shell: bash
         run: |
