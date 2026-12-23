@@ -143,13 +143,15 @@ tasks.register('generateCustomItemTextures') {
             def image = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
             def g = image.createGraphics()
             g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
-            def poly = { color, int[] x, int[] y ->
+            def poly = { color, x, y ->
+                int[] xs = (x as List).collect { it as int } as int[]
+                int[] ys = (y as List).collect { it as int } as int[]
                 g.setColor(new java.awt.Color((int) color, true))
-                g.fillPolygon(x, y, x.length)
+                g.fillPolygon(xs, ys, xs.length)
             }
-            def rect = { color, int x, int y, int w, int h ->
+            def rect = { color, x, y, w, h ->
                 g.setColor(new java.awt.Color((int) color, true))
-                g.fillRect(x, y, w, h)
+                g.fillRect(x as int, y as int, w as int, h as int)
             }
             switch (name) {
                 case 'abyssal_shard':
