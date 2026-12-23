@@ -138,7 +138,7 @@ tasks.register('generateCustomItemTextures') {
         dir.mkdirs()
         def names = ['abyssal_shard', 'giant_bone', 'leviathan_scale', 'statue_fragment',
                      'void_essence', 'hunters_journal', 'warding_charm', 'ancient_relic',
-                     'flashlight', 'flashlight_battery']
+                     'flashlight', 'flashlight_battery', 'giant_spawn_egg', 'leviathan_spawn_egg', 'statue_spawn_egg']
         names.each { name ->
             def image = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
             def g = image.createGraphics()
@@ -194,6 +194,17 @@ tasks.register('generateCustomItemTextures') {
                     rect(0xFF242B30, 8, 5, 16, 24); rect(0xFFB3B9B7, 12, 2, 8, 4)
                     rect(0xFF65B89A, 10, 10, 12, 8); rect(0xFFFFFFFF, 14, 11, 4, 6)
                     rect(0xFFCE8A38, 11, 23, 10, 2); break
+                case 'giant_spawn_egg':
+                    g.setColor(new java.awt.Color(0xFF171B1D, true)); g.fillOval(4, 1, 24, 30)
+                    rect(0xFF756B60, 9, 7, 14, 4); rect(0xFFB7C7BF, 11, 12, 3, 4)
+                    rect(0xFFB7C7BF, 19, 12, 3, 4); break
+                case 'leviathan_spawn_egg':
+                    g.setColor(new java.awt.Color(0xFF071D28, true)); g.fillOval(4, 1, 24, 30)
+                    rect(0xFFD5A64A, 9, 7, 14, 5); rect(0xFF39756B, 8, 18, 16, 5); break
+                case 'statue_spawn_egg':
+                    g.setColor(new java.awt.Color(0xFF77736A, true)); g.fillOval(4, 1, 24, 30)
+                    rect(0xFF292B2B, 8, 8, 16, 5); rect(0xFF101313, 11, 15, 3, 3)
+                    rect(0xFF101313, 18, 15, 3, 3); break
             }
             g.dispose()
             javax.imageio.ImageIO.write(image, 'png', new File(dir, name + '.png'))
