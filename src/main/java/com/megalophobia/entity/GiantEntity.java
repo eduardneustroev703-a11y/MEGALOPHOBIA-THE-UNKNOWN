@@ -47,6 +47,24 @@ public class GiantEntity extends PathfinderMob implements GeoEntity {
     }
 
     @Override
+    public void tick() {
+        super.tick();
+        if (!level().isClientSide && onGround() && tickCount % 35 == 0
+                && getDeltaMovement().horizontalDistanceSqr() > 0.0004D) {
+            placeFootprints();
+        }
+    }
+
+    private void placeFootprints() {
+        for (int side : new int[]{-1, 1}) {
+            BlockPos print = BlockPos.containing(getX() + side * 3.2D, getY(), getZ() - 1.0D);
+            if (level().isEmptyBlock(print) && level().getBlockState(print.below()).isSolid()) {
+                level().setBlock(print, ModBlocks.GIANT_FOOTPRINT.get().defaultBlockState(), 3);
+            }
+        }
+    }
+
+    @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 0.25D, false));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.12D));
