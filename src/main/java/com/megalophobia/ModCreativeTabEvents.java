@@ -16,6 +16,7 @@ public final class ModCreativeTabEvents {
         if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ModItems.GIANT_SPAWN_EGG);
             event.accept(ModItems.LEVIATHAN_SPAWN_EGG);
+            event.accept(ModItems.STATUE_SPAWN_EGG);
         }
     }
 
