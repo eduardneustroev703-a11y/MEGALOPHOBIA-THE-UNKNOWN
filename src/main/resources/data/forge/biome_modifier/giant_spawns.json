@@ -1,10 +1,12 @@
 {
   "type": "forge:add_spawns",
   "biomes": "#minecraft:is_overworld",
-  "spawners": {
-    "type": "megalophobia:giant_of_horizon",
-    "weight": 1,
-    "minCount": 1,
-    "maxCount": 1
-  }
+  "spawners": [
+    {
+      "type": "megalophobia:giant_of_horizon",
+      "weight": 1,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
 }
