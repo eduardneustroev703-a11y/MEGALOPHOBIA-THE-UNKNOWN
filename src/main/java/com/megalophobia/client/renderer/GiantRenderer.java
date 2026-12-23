@@ -8,6 +8,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class GiantRenderer extends GeoEntityRenderer<GiantEntity> {
     public GiantRenderer(EntityRendererProvider.Context context) {
         super(context, new GiantModel());
-        this.shadowRadius = 8.0F;
+        this.withScale(4.5F, 4.5F);
+        this.shadowRadius = 3.0F;
     }
 }

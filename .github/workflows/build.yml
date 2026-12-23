@@ -30,10 +30,26 @@ jobs:
           gradle-version: '8.8'
 
       - name: Build mod
-        run: gradle --no-daemon build
+        run: gradle --no-daemon clean build
+
+      - name: Verify mod JAR contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          jar_file="build/libs/MegalophobiaTheUnknown-1.0.1.jar"
+          test -f "$jar_file"
+          jar tf "$jar_file" | grep -Fxq 'META-INF/mods.toml'
+          jar tf "$jar_file" | grep -Fxq 'com/megalophobia/MegalophobiaMod.class'
+          jar tf "$jar_file" | grep -Fxq 'assets/megalophobia/lang/ru_ru.json'
+          jar tf "$jar_file" | grep -Fxq 'assets/megalophobia/textures/item/flashlight.png'
+          jar tf "$jar_file" | grep -Fxq 'assets/megalophobia/textures/entity/giant_of_horizon.png'
+          jar tf "$jar_file" | grep -Fxq 'data/megalophobia/forge/biome_modifier/giant_spawns.json'
+          echo "Verified mod JAR: $jar_file"
 
       - name: Save mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: MEGALOPHOBIA-THE-UNKNOWN
-          path: build/libs/*.jar
+          name: Megalophobia-1.0.1
+          path: build/libs/MegalophobiaTheUnknown-1.0.1.jar
+          if-no-files-found: error
+          retention-days: 30

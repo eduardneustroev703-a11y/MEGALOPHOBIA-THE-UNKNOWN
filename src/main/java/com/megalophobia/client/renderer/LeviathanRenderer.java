@@ -8,6 +8,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 public class LeviathanRenderer extends GeoEntityRenderer<LeviathanEntity> {
     public LeviathanRenderer(EntityRendererProvider.Context context) {
         super(context, new LeviathanModel());
-        this.shadowRadius = 10.0F;
+        this.withScale(0.55F, 1.0F);
+        this.shadowRadius = 6.0F;
     }
 }

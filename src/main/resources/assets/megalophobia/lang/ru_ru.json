@@ -19,5 +19,6 @@
   "item.megalophobia.watchtower_blueprint": "Чертёж смотровой башни",
   "item.megalophobia.surveillance_computer": "Компьютер наблюдения",
   "block.megalophobia.surveillance_computer": "Компьютер наблюдения",
-  "itemGroup.megalophobia.main": "Мегалофобия: Неизвестное"
+  "itemGroup.megalophobia.main": "Мегалофобия: Неизвестное",
+  "message.megalophobia.loaded": "Мегалофобия активна! Предметы и яйца призыва существ находятся во вкладке мода в творческом режиме."
 }

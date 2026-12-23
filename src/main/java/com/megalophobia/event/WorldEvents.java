@@ -29,6 +29,8 @@ public final class WorldEvents {
         Player player = event.getEntity();
         if (player.level().isClientSide) return;
 
+        player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("message.megalophobia.loaded"));
+
         CompoundTag data = player.getPersistentData();
         if (data.getBoolean(STARTER_KIT_TAG)) return;
 

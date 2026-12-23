@@ -19,5 +19,6 @@
   "item.megalophobia.watchtower_blueprint": "Watchtower Blueprint",
   "item.megalophobia.surveillance_computer": "Surveillance Computer",
   "block.megalophobia.surveillance_computer": "Surveillance Computer",
-  "itemGroup.megalophobia.main": "Megalophobia: The Unknown"
+  "itemGroup.megalophobia.main": "Megalophobia: The Unknown",
+  "message.megalophobia.loaded": "Megalophobia is active! Find the mod's items and creature spawn eggs in the Megalophobia Creative tab."
 }

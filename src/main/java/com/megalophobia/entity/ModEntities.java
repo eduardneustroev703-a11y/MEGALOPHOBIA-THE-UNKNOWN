@@ -14,7 +14,7 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<GiantEntity>> GIANT_OF_HORIZON =
             ENTITY_TYPES.register("giant_of_horizon",
                     () -> EntityType.Builder.of(GiantEntity::new, MobCategory.MONSTER)
-                            .sized(12.5F, 64.0F)
+                            .sized(4.5F, 12.0F)
                             .clientTrackingRange(32)
                             .updateInterval(3)
                             .build("giant_of_horizon"));
