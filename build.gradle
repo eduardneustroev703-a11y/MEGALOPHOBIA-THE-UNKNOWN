@@ -169,16 +169,16 @@ tasks.register('generateCustomItemTextures') {
                     poly(0xFF85877D, [10,4,22,18] as int[], [5,5,14,17])
                     rect(0xFF171D20, 7, 21, 13, 3); break
                 case 'void_essence':
-                    g.setColor(new java.awt.Color(0xFF241744, true)); g.fillOval(3,3,26,26)
-                    g.setColor(new java.awt.Color(0xFF754AC2, true)); g.fillOval(8,6,16,20)
-                    g.setColor(new java.awt.Color(0xFFC3A8FF, true)); g.fillOval(12,9,7,9)
+                    g.setColor(new java.awt.Color((int) 0xFF241744, true)); g.fillOval(3,3,26,26)
+                    g.setColor(new java.awt.Color((int) 0xFF754AC2, true)); g.fillOval(8,6,16,20)
+                    g.setColor(new java.awt.Color((int) 0xFFC3A8FF, true)); g.fillOval(12,9,7,9)
                     rect(0xFFFFFFFF, 14, 5, 3, 3); break
                 case 'hunters_journal':
                     rect(0xFF30221C, 5, 2, 23, 28); rect(0xFF9A7045, 7, 3, 19, 26)
                     rect(0xFF3D2920, 7, 3, 3, 26); rect(0xFFD9C18B, 13, 9, 12, 2)
                     rect(0xFFD9C18B, 13, 14, 10, 1); rect(0xFFD9C18B, 13, 19, 11, 1); break
                 case 'warding_charm':
-                    g.setColor(new java.awt.Color(0xFFB88A42, true)); g.drawOval(5,4,22,24)
+                    g.setColor(new java.awt.Color((int) 0xFFB88A42, true)); g.drawOval(5,4,22,24)
                     rect(0xFFB88A42, 14, 2, 4, 28); rect(0xFFB88A42, 7, 12, 18, 4)
                     poly(0xFF58B8A0, [16,22,16,10] as int[], [5,14,25,14] as int[])
                     rect(0xFFE7D39A, 14, 13, 4, 5); break
@@ -195,14 +195,14 @@ tasks.register('generateCustomItemTextures') {
                     rect(0xFF65B89A, 10, 10, 12, 8); rect(0xFFFFFFFF, 14, 11, 4, 6)
                     rect(0xFFCE8A38, 11, 23, 10, 2); break
                 case 'giant_spawn_egg':
-                    g.setColor(new java.awt.Color(0xFF171B1D, true)); g.fillOval(4, 1, 24, 30)
+                    g.setColor(new java.awt.Color((int) 0xFF171B1D, true)); g.fillOval(4, 1, 24, 30)
                     rect(0xFF756B60, 9, 7, 14, 4); rect(0xFFB7C7BF, 11, 12, 3, 4)
                     rect(0xFFB7C7BF, 19, 12, 3, 4); break
                 case 'leviathan_spawn_egg':
-                    g.setColor(new java.awt.Color(0xFF071D28, true)); g.fillOval(4, 1, 24, 30)
+                    g.setColor(new java.awt.Color((int) 0xFF071D28, true)); g.fillOval(4, 1, 24, 30)
                     rect(0xFFD5A64A, 9, 7, 14, 5); rect(0xFF39756B, 8, 18, 16, 5); break
                 case 'statue_spawn_egg':
-                    g.setColor(new java.awt.Color(0xFF77736A, true)); g.fillOval(4, 1, 24, 30)
+                    g.setColor(new java.awt.Color((int) 0xFF77736A, true)); g.fillOval(4, 1, 24, 30)
                     rect(0xFF292B2B, 8, 8, 16, 5); rect(0xFF101313, 11, 15, 3, 3)
                     rect(0xFF101313, 18, 15, 3, 3); break
                 case 'watchtower_blueprint':
@@ -219,10 +219,10 @@ tasks.register('generateCustomItemTextures') {
         }
         def printImage = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
         def pg = printImage.createGraphics()
-        pg.setColor(new java.awt.Color(0xFF292725, true))
+        pg.setColor(new java.awt.Color((int) 0xFF292725, true))
         pg.fillOval(5, 2, 22, 28)
         pg.fillOval(1, 0, 10, 10); pg.fillOval(11, 0, 10, 10); pg.fillOval(21, 0, 10, 10)
-        pg.setColor(new java.awt.Color(0xFF514A40, true))
+        pg.setColor(new java.awt.Color((int) 0xFF514A40, true))
         pg.fillOval(8, 5, 16, 21)
         pg.dispose()
         javax.imageio.ImageIO.write(printImage, 'png', new File(dir, 'giant_footprint.png'))
