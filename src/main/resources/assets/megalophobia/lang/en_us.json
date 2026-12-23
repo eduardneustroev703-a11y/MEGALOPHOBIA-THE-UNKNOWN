@@ -15,5 +15,8 @@
   "item.megalophobia.ancient_relic": "Ancient Relic",
   "item.megalophobia.flashlight": "Field Flashlight",
   "item.megalophobia.flashlight_battery": "Flashlight Battery",
-  "block.megalophobia.giant_footprint": "Colossal Footprint"
+  "block.megalophobia.giant_footprint": "Colossal Footprint",
+  "item.megalophobia.watchtower_blueprint": "Watchtower Blueprint",
+  "item.megalophobia.surveillance_computer": "Surveillance Computer",
+  "block.megalophobia.surveillance_computer": "Surveillance Computer"
 }
