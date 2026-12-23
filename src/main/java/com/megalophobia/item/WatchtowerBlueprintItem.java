@@ -17,7 +17,7 @@ public class WatchtowerBlueprintItem extends Item {
         Level level = context.getLevel();
         if (level.isClientSide) return InteractionResult.SUCCESS;
 
-        BlockPos base = context.getClickedPos().relative(context.getClickedFace()).above();
+        BlockPos base = context.getClickedPos().relative(context.getClickedFace());
         if (!level.getBlockState(base).canBeReplaced()) return InteractionResult.FAIL;
 
         // A 5x5, 12-block-tall lookout tower with an enclosed observation deck.
@@ -34,10 +34,8 @@ public class WatchtowerBlueprintItem extends Item {
                         level.setBlock(p, Blocks.SPRUCE_LOG.defaultBlockState(), 3);
                     } else if (wall && y >= 9 && y <= 10) {
                         level.setBlock(p, Blocks.GLASS_PANE.defaultBlockState(), 3);
-                    } else if (wall && y < 8 && x == -2 && z == 0) {
-                        level.setBlock(p, Blocks.LADDER.defaultBlockState()
-                                .setValue(net.minecraft.world.level.block.LadderBlock.FACING,
-                                        net.minecraft.core.Direction.SOUTH), 3);
+                    } else if (wall && y < 8 && z == 2) {
+                        level.setBlock(p, Blocks.SPRUCE_PLANKS.defaultBlockState(), 3);
                     }
                 }
             }
@@ -45,7 +43,7 @@ public class WatchtowerBlueprintItem extends Item {
 
         // Access ladder, roof trim, lights, and the surveillance terminal.
         for (int y = 1; y < 8; y++) {
-            BlockPos ladder = base.offset(0, y, 2);
+            BlockPos ladder = base.offset(0, y, 1);
             level.setBlock(ladder, Blocks.LADDER.defaultBlockState()
                     .setValue(net.minecraft.world.level.block.LadderBlock.FACING,
                             net.minecraft.core.Direction.NORTH), 3);
