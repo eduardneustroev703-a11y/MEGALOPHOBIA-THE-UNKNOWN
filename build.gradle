@@ -98,9 +98,32 @@ tasks.register('generateLeviathanTexture') {
     }
 }
 
+tasks.register('generateStatueTexture') {
+    def outputTexture = generatedTextureDir.map {
+        it.file('assets/megalophobia/textures/entity/statue.png')
+    }
+    outputs.file(outputTexture)
+    doLast {
+        def target = outputTexture.get().asFile
+        target.parentFile.mkdirs()
+        def image = new java.awt.image.BufferedImage(64, 64, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        def random = new java.util.Random(404L)
+        def colors = [0xFF292B2B, 0xFF383A38, 0xFF494A45, 0xFF5A5A52, 0xFF6B6A60] as int[]
+        for (int y = 0; y < 64; y++) {
+            for (int x = 0; x < 64; x++) {
+                int color = colors[random.nextInt(colors.length)]
+                if (y > 8 && y < 18 && (x == 18 || x == 19 || x == 44 || x == 45)) color = 0xFF101313
+                image.setRGB(x, y, color)
+            }
+        }
+        javax.imageio.ImageIO.write(image, 'png', target)
+    }
+}
+
 sourceSets.main.resources.srcDir(generatedTextureDir)
 
 tasks.named('processResources').configure {
     dependsOn(tasks.named('generateGiantTexture'))
     dependsOn(tasks.named('generateLeviathanTexture'))
+    dependsOn(tasks.named('generateStatueTexture'))
 }
