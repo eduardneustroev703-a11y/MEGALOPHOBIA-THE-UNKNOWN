@@ -19,7 +19,7 @@ public class ModEntities {
             ENTITY_TYPES.register("giant_of_horizon",
                     () -> EntityType.Builder
                             .of(GiantEntity::new, MobCategory.MONSTER)
-                            .sized(1.4F, 8.0F)
+                            .sized(12.0F, 64.0F)
                             .clientTrackingRange(10)
                             .build("giant_of_horizon")
             );
