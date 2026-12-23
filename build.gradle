@@ -143,11 +143,11 @@ tasks.register('generateCustomItemTextures') {
             def image = new java.awt.image.BufferedImage(32, 32, java.awt.image.BufferedImage.TYPE_INT_ARGB)
             def g = image.createGraphics()
             g.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_OFF)
-            def poly = { long color, int[] x, int[] y ->
+            def poly = { color, int[] x, int[] y ->
                 g.setColor(new java.awt.Color((int) color, true))
                 g.fillPolygon(x, y, x.length)
             }
-            def rect = { long color, int x, int y, int w, int h ->
+            def rect = { color, int x, int y, int w, int h ->
                 g.setColor(new java.awt.Color((int) color, true))
                 g.fillRect(x, y, w, h)
             }
