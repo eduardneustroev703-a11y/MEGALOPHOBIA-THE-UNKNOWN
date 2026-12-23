@@ -18,5 +18,6 @@
   "block.megalophobia.giant_footprint": "Colossal Footprint",
   "item.megalophobia.watchtower_blueprint": "Watchtower Blueprint",
   "item.megalophobia.surveillance_computer": "Surveillance Computer",
-  "block.megalophobia.surveillance_computer": "Surveillance Computer"
+  "block.megalophobia.surveillance_computer": "Surveillance Computer",
+  "itemGroup.megalophobia.main": "Megalophobia: The Unknown"
 }
