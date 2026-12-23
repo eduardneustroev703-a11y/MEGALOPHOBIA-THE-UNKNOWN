@@ -14,6 +14,7 @@ public final class ModEntityAttributes {
     public static void registerAttributes(EntityAttributeCreationEvent event) {
         event.put(ModEntities.GIANT_OF_HORIZON.get(), GiantEntity.createAttributes().build());
         event.put(ModEntities.LEVIATHAN.get(), LeviathanEntity.createAttributes().build());
+        event.put(ModEntities.STATUE.get(), StatueEntity.createAttributes().build());
     }
 
     private ModEntityAttributes() {}
